@@ -17,6 +17,7 @@ import com.example.appbanhang.Adapter.BestSellerAdapter;
 import com.example.appbanhang.Adapter.CategoryAdapter;
 import com.example.appbanhang.Adapter.SliderAdapter;
 import com.example.appbanhang.Helper.ManagmentCart;
+import com.example.appbanhang.R;
 import com.example.appbanhang.ViewModel.MainViewModel;
 
 import com.example.appbanhang.databinding.ActivityMainBinding;
@@ -58,7 +59,7 @@ public class MainActivity extends BaseActivity {
                 startActivity(new Intent(MainActivity.this,CartActivity.class));
             }
             else {
-                Toast.makeText(MainActivity.this,"Giỏ hàng trống",Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, R.string.empty_cart,Toast.LENGTH_SHORT).show();
             }
         });
     }

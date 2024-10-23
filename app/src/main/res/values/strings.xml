@@ -17,4 +17,10 @@
     <string name="my_order">My order</string>
     <string name="profile">Profile</string>
     <string name="s">S</string>
+    <string name="empty_cart">Giỏ hàng trống</string>
+    <string name="all">Tất cả</string>
+    <string name="popular_product">Sản Phẩm phổ biến nhất</string>
+    <string name="category">Danh Mục</string>
+    <string name="search_anything">Tìm kiếm...</string>
+    <string name="welcome">Welcome</string>
 </resources>

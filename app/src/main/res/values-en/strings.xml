@@ -18,4 +18,10 @@
         <string name="my_order">My order</string>
         <string name="profile">Profile</string>
         <string name="s">S</string>
+        <string name="empty_cart">Empty cart</string>
+        <string name="all">All</string>
+        <string name="popular_product">Popular products</string>
+        <string name="category">Category</string>
+        <string name="search_anything">Search anything...</string>
+        <string name="welcome">Welcome</string>
 </resources>

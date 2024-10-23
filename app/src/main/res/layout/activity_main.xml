@@ -40,7 +40,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Welcome"
+                        android:text="@string/welcome"
                         android:textColor="@color/white"
 
                         app:layout_constraintHorizontal_bias="0.0"
@@ -93,7 +93,7 @@
                     android:drawableStart="@drawable/search_icon"
                     android:drawablePadding="8dp"
                     android:ems="10"
-                    android:hint="Search anything..."
+                    android:hint="@string/search_anything"
                     android:inputType="text"
                     android:padding="8dp"
                     android:textColor="@color/grey"
@@ -160,7 +160,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:layout_weight="1"
-                    android:text="Danh Mục"
+                    android:text="@string/category"
                     android:textAlignment="textStart"
                     android:textColor="#000000"
                     android:textSize="14sp"
@@ -172,7 +172,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginRight="10dp"
                     android:layout_weight="1"
-                    android:text="Tất cả"
+                    android:text="@string/all"
                     android:textAlignment="textEnd"
                     android:textColor="@color/brown" />
 
@@ -222,7 +222,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:layout_weight="1"
-                    android:text="Sản Phẩm phổ biến nhất"
+                    android:text="@string/popular_product"
                     android:textAlignment="textStart"
                     android:textColor="#000000"
                     android:textSize="14sp"
@@ -234,7 +234,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginRight="10dp"
                     android:layout_weight="1"
-                    android:text="Tất cả"
+                    android:text="@string/all"
                     android:textAlignment="textEnd"
                     android:textColor="@color/brown" />
 

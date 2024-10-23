@@ -79,7 +79,7 @@ public class DetailActivity extends BaseActivity{
                         startActivity(new Intent(DetailActivity.this,CartActivity.class));
                     }
                     else {
-                        Toast.makeText(DetailActivity.this,"Giỏ hàng trống",Toast.LENGTH_SHORT).show();
+                        Toast.makeText(DetailActivity.this,R.string.empty_cart,Toast.LENGTH_SHORT).show();
                     }
         }
         );
