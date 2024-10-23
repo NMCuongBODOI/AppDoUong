@@ -48,14 +48,12 @@ public class DetailActivity extends BaseActivity{
     }
 
     private void initLists() {
-        ArrayList<String> weightList=new ArrayList<>();
-        weightList.addAll(item.getSize());
+        ArrayList<String> weightList = new ArrayList<>(item.getSize());
         binding.weightList.setAdapter(new WeightAdapter(weightList));
         binding.weightList.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.HORIZONTAL,false));
 
 
-        ArrayList<String> picList=new ArrayList<>();
-        picList.addAll(item.getPicUrl());
+        ArrayList<String> picList = new ArrayList<>(item.getPicUrl());
         Glide.with(this)
                 .load(picList.get(0))
                 .into(binding.picMain);

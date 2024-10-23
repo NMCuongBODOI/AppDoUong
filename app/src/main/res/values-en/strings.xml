@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="app_name">App ban hang</string>
+        <string name="cart">Cart</string>
+        <string name="apply">Apply</string>
+        <string name="price">Price</string>
+        <string name="delivery">Delivery</string>
+        <string name="fax">Fax</string>
+        <string name="total">Total</string>
+        <string name="unit">VNĐ</string>
+        <string name="pay">Pay</string>
+        <string name="title">title</string>
+        <string name="choose_size">Choose size</string>
+        <string name="_0">0</string>
+        <string name="describe">Describe:</string>
+        <string name="insert_to_cart">Insert to cart</string>
+        <string name="favorite">Favorite</string>
+        <string name="my_order">My order</string>
+        <string name="profile">Profile</string>
+        <string name="s">S</string>
+</resources>
