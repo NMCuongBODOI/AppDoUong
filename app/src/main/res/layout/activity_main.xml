@@ -342,7 +342,7 @@
                     android:layout_gravity="center"
                     android:layout_marginTop="8dp"
                     android:layout_weight="1"
-                    android:text="Cart"
+                    android:text="@string/cart"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="10sp" />
@@ -370,7 +370,7 @@
                     android:layout_gravity="center"
                     android:layout_marginTop="8dp"
                     android:layout_weight="1"
-                    android:text="Favorite"
+                    android:text="@string/favorite"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="10sp" />
@@ -398,7 +398,7 @@
                     android:layout_gravity="center"
                     android:layout_marginTop="8dp"
                     android:layout_weight="1"
-                    android:text="My order"
+                    android:text="@string/my_order"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="10sp" />
@@ -426,7 +426,7 @@
                     android:layout_gravity="center"
                     android:layout_marginTop="8dp"
                     android:layout_weight="1"
-                    android:text="Profile"
+                    android:text="@string/profile"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="10sp" />

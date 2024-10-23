@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">App ban hang</string>
+    <string name="cart">Giỏ hàng</string>
+    <string name="apply">Áp dụng</string>
+    <string name="price">Thành tiền</string>
+    <string name="delivery">Vận chuyển</string>
+    <string name="fax">Thuế</string>
+    <string name="total">Tổng tiền</string>
+    <string name="unit">VNĐ</string>
+    <string name="pay">Thanh toán</string>
+    <string name="title">title</string>
+    <string name="choose_size">Chọn Size</string>
+    <string name="_0">0</string>
+    <string name="describe">Mô tả:</string>
+    <string name="insert_to_cart">Thêm vào giỏ hàng</string>
+    <string name="favorite">Favorite</string>
+    <string name="my_order">My order</string>
+    <string name="profile">Profile</string>
+    <string name="s">S</string>
 </resources>
