@@ -1,0 +1,183 @@
+{
+  "Banner": [
+    {
+      "url": "https://d3design.vn/uploads/anh-bia-Summer%20drink%20menu%20promotion%20banner%20template.jpg"
+    },
+    {
+      "url": "https://mir-s3-cdn-cf.behance.net/projects/404/ab3ca6171350693.Y3JvcCwyMDE4LDE1NzgsMCw1OQ.png"
+    },
+    {
+      "url": "https://i.ytimg.com/vi/qGO3YMIZZ0A/sddefault.jpg"
+    }	
+  ],
+  "Category": [
+    {
+      "id": 0,
+      "picUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrZGUQNWAqHuITScu3_1Up7xz16lrGaSM-ag&s",
+      "title": "Coffee"
+    },
+    {
+      "id": 1,
+      "picUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbk0rKfyKvtKq5eW0cNC2XVWpCRKKYVB4qRg&s",
+      "title": "Juice"
+    },
+    {
+      "id": 2,
+      "picUrl": "https://emojigraph.org/media/google/bubble-tea_1f9cb.png",
+      "title": "MilkTea"
+    },
+    {
+      "id": 3,
+      "picUrl": "https://cdn-icons-png.flaticon.com/512/4973/4973066.png",
+      "title": "Cocktails"
+    }
+   ],
+  "Items": [
+    {
+      "description": "Cà phê đá mát lạnh, pha từ cà phê tươi, sữa và đường. Thức uống hoàn hảo cho những ngày nắng nóng hoặc khi bạn cần thêm năng lượng vào buổi sáng.",
+      "picUrl": [
+        "https://f5cafe.com/wp-content/uploads/2020/06/cafe-da.jpg",
+        "https://thuytinhgiare.com/wp-content/uploads/2023/07/hinh-anh-ly-cafe-den-da.jpg",
+        "https://thuytinhgiare.com/wp-content/uploads/2023/07/hinh-anh-ly-cafe-den-da_27.jpg"
+      ],
+      "price": 30000,
+      "categoryId": 0,
+      "rating": 4.7,
+       "size": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "title": "Iced Coffee"
+    },
+    {
+      "description": "Nước ép cam tươi mát kết hợp với một chút chanh, mang đến thức uống lành mạnh và sảng khoái, thích hợp cho mọi thời điểm trong ngày.",
+      "picUrl": [
+        "https://thanhnien.mediacdn.vn/uploaded/triquang/2017_11_12/camep_OCMA.jpg?width=500",
+	"https://cdn.tuoitre.vn/thumb_w/480/471584752817336320/2023/5/13/nen-uong-nuoc-cam-khi-nao-1566957415-850-thumbnail-1644999145-191-width600height450-1683944377292516435296.jpg"
+      ],
+      "price": 30000,
+      "rating": 4.6,
+      "categoryId": 1,
+       "size": [
+        "Small",
+        "Medium",
+        "Large"
+
+      ],
+      "title": "Orange Juice"
+    },
+    {
+      "description": "Một ly trà chanh thơm mát, được pha chế hoàn hảo. Thức uống nhẹ nhàng, thơm dịu và giàu chất chống oxy hóa, lý tưởng cho sức khỏe và sự tỉnh táo.",
+      "picUrl": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ76q9g1RDZ6Dc8b2ApCwTDCQZOXtMwTRSMnQ&s5",
+	"https://loctancuong.com/wp-content/uploads/2024/01/cach-nau-tra-chanh-don-gian.jpg",
+	"https://pozaatea.vn/wp-content/uploads/2023/08/tra-chanh.jpg"
+      ],
+      "price": 25000,
+      "rating": 4.8,
+      "categoryId": 2,
+       "size": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "title": "Green Tea"
+    },
+    {
+      "description": "Sinh tố đặc sánh, thơm ngon làm từ dâu tây tươi, chuối và một chút sữa chua. Thức uống bổ dưỡng, giàu vitamin và dưỡng chất, là sự lựa chọn tuyệt vời cho sức khỏe.",
+      "picUrl": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBjdWd72F1VaS4yZ2Q0bxthfaSp7tMcgeohA&s"
+      ],
+      "price": 30000,
+      "rating": 4.9,
+      "categoryId": 3,
+          "size": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+
+      "title": "Banana Smoothie"
+    },
+    {
+  "description": "Trà sữa trân châu đường đen đậm đà, thơm ngon với lớp kem béo mịn và trân châu dai mềm. Thức uống được yêu thích cho những người thích sự kết hợp giữa vị ngọt và đắng nhẹ của trà cùng hương vị béo ngậy của sữa.",
+  "picUrl": [
+    "https://mixuediemdien.com/wp-content/uploads/2023/07/Tra-Sua-Tran-Chau-Duong-Den.jpg",
+    "https://haihasg.com/wp-content/uploads/2023/08/Tra-sua-tran-chau.jpg"
+  ],
+  "price": 35000,
+  "rating": 4.8,
+  "categoryId": 4,
+    "size": [
+    "Small",
+    "Medium",
+    "Large"
+  ],
+  "title": "MilkTea"
+},
+{
+"description": "Trà đào tươi mát, được pha chế từ trà xanh hòa quyện với vị ngọt ngào của đào chín, tạo nên một thức uống thơm ngon, dễ chịu. Với hương vị thơm nhẹ, màu sắc bắt mắt và một chút chua ngọt từ đào, đây là lựa chọn lý tưởng cho những ngày hè nóng bức.",
+  "picUrl": [
+    "https://file.hstatic.net/200000684957/article/tra-dao_e022b1a9ac564ee186007875701ac643.jpg",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy19q9v-5ELKUd6-J6ykAHRrOnC_YPPDFbsg&s"
+  ],
+  "price": 35000,
+  "rating": 4.8,
+  "categoryId": 5,
+    "size": [
+    "Small",
+    "Medium",
+    "Large"
+  ],
+  "title": "PeachTea"
+},
+{
+  "description": "Sinh tố dưa hấu mát lạnh, được làm từ dưa hấu tươi và một chút chanh, mang lại hương vị ngọt ngào, tươi mát và rất dễ uống. Đây là lựa chọn lý tưởng cho những ngày hè oi ả, giúp giải nhiệt và cung cấp nhiều vitamin cho cơ thể.",
+  "picUrl": [
+    "https://tiki.vn/blog/wp-content/uploads/2023/04/gFU37faZkF7kDRk-Z6mA6XDGdeMLrI4b5BfK9srgcY0_qF1ilpz2YkdaEeccA3VhogU7g5z4HlberaKVoQZc5Ac0MQ-jAStCNaw8Cliohhh6RgOKmQMZ8eC78RZrkOxrBqbbUnkD9fhon9GJ69ppTIM.png",
+    "https://lh3.googleusercontent.com/d/1qwMx6uUvthFOkjCIBzfOzpLiTxNHFV7f"
+  ],
+  "price": 35000,
+  "rating": 4.8,
+  "categoryId": 6,
+    "size": [
+    "Small",
+    "Medium",
+    "Large"
+  ],
+
+  "title": "watermelon smoothie"
+},
+{
+  "description": "Cocktail Negroni là một loại đồ uống mạnh mẽ và đầy hương vị, được pha trộn từ gin, vermouth đỏ và bitter Campari. Với hương vị đắng nhẹ, thơm nồng và sự cân bằng hoàn hảo giữa các thành phần, Negroni là lựa chọn tuyệt vời cho những ai yêu thích cocktail cổ điển.",
+  "picUrl": [
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlefqBsXsv8wA0BcFsEr8oSLuMAy4QJEmh5A&s"
+  ],
+  "price": 90,
+  "rating": 4.5,
+  "categoryId": 7,
+    "size": [
+    "Small",
+    "Medium",
+    "Large"
+  ],
+  "title": "Cocktail Negroni"
+},
+{
+  "description": "Cocktail Old Fashioned là một trong những loại cocktail cổ điển nhất, được làm từ bourbon hoặc rye whiskey, đường, và bitters. Được trang trí với một lát cam và cherry, Old Fashioned mang đến hương vị sâu lắng, đậm đà và một chút ngọt ngào, là lựa chọn hoàn hảo cho những tín đồ yêu thích whiskey.",
+  "picUrl": [
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr3StQ4qUmPQpN89YjVKWOQ2LBgUF0slFHYw&s"
+  ],
+  "price": 100,
+  "rating": 4.8,
+  "categoryId": 8,
+  "size": [
+    "Small",
+    "Medium",
+    "Large"
+  ],
+  "title": "Cocktail Old Fashioned"
+}
+  ]
+}
