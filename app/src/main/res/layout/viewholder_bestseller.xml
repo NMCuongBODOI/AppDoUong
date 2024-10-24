@@ -3,94 +3,76 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_height="215dp"
+    android:layout_height="wrap_content"
     android:layout_margin="8dp">
-
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/picBestSeller"
         android:layout_width="164dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_height="164dp"
+        app:shapeAppearanceOverlay="@style/CornerImageView10dp"
 
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.064"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:shapeAppearanceOverlay="@style/CornerImageView10dp"
         tools:srcCompat="@tools:sample/backgrounds/scenic" />
 
     <TextView
         android:id="@+id/priceTxt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
         android:text="VND-"
         android:textColor="@color/black"
         android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@+id/titleTxt"
-        app:layout_constraintStart_toEndOf="@+id/picBestSeller"
-        />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/picBestSeller" />
 
     <ImageView
-
         android:id="@+id/imageView6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="40dp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/btn_3" />
 
     <TextView
         android:id="@+id/titleTxt"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:singleLine="true"
+        android:layout_marginBottom="7dp"
         android:text="@string/title"
         android:textColor="@color/black"
-        android:textSize="24sp"
+        android:textSize="15sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
+        android:singleLine="true"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/picBestSeller"
-       />
+        app:layout_constraintStart_toStartOf="@+id/priceTxt"
+        app:layout_constraintTop_toBottomOf="@+id/priceTxt" />
 
     <TextView
         android:id="@+id/ratingTxt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="4dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginStart="8dp"
         android:text="1"
         android:textSize="15sp"
-        app:layout_constraintStart_toEndOf="@+id/priceTxt"
-        app:layout_constraintTop_toBottomOf="@+id/titleTxt"
+        app:layout_constraintBottom_toBottomOf="@+id/priceTxt"
         app:layout_constraintEnd_toEndOf="parent"
-       />
+        app:layout_constraintTop_toTopOf="@+id/priceTxt" />
 
     <ImageView
         android:id="@+id/imageView7"
-        android:layout_width="9dp"
-        android:layout_height="0dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
-        app:layout_constraintStart_toEndOf="@+id/ratingTxt"
-        app:layout_constraintTop_toBottomOf="@+id/ratingTxt"
+        app:layout_constraintBottom_toBottomOf="@+id/ratingTxt"
+        app:layout_constraintEnd_toStartOf="@+id/ratingTxt"
         app:layout_constraintTop_toTopOf="@+id/ratingTxt"
         app:srcCompat="@drawable/star" />
-
-    <ImageView
-        android:layout_marginStart="-20dp"
-        android:layout_marginBottom="-10dp"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:src="@drawable/add_svg"
-        app:layout_constraintBottom_toBottomOf="@+id/picBestSeller"
-        app:layout_constraintStart_toEndOf="@+id/picBestSeller"
-       />
 </androidx.constraintlayout.widget.ConstraintLayout>
+

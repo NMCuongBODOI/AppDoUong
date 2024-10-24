@@ -8,15 +8,18 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CenterInside;
 import com.bumptech.glide.request.RequestOptions;
-import com.example.appbanhang.Activity.DetailActivity;
+//import com.example.appbanhang.Activity.DetailActivity;
+import com.example.appbanhang.Activity.ProductDetailBottomSheet;
 import com.example.appbanhang.databinding.ViewholderBestsellerBinding;
 import com.example.appbanhang.databinding.ViewholderCategoryBinding;
 import com.example.appbanhang.module.ItemsModel;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 
 import java.util.List;
 
@@ -52,9 +55,8 @@ public class BestSellerAdapter extends RecyclerView.Adapter<BestSellerAdapter.Vi
                 .apply(new RequestOptions().transform(new CenterInside()))
                 .into(holder.binding.picBestSeller);
         holder.itemView.setOnClickListener(view -> {
-            Intent intent=new Intent(context, DetailActivity.class);
-            intent.putExtra("object",item);
-            context.startActivity(intent);
+            ProductDetailBottomSheet bottomSheet = new ProductDetailBottomSheet(item);
+            bottomSheet.show(((AppCompatActivity) context).getSupportFragmentManager(), bottomSheet.getTag());
         });
     }
 
