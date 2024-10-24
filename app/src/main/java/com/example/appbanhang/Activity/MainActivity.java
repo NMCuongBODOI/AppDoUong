@@ -67,7 +67,9 @@ public class MainActivity extends BaseActivity {
     private void initBestSeller() {
         binding.progressBarBestSeller.setVisibility(View.VISIBLE);
         viewModel.getBestSeller().observe(this,items->{
-            binding.recyclerViewBestSeller.setLayoutManager(new GridLayoutManager(this,2));
+            binding.recyclerViewBestSeller.setLayoutManager(new LinearLayoutManager(this,
+                    LinearLayoutManager.VERTICAL,false
+                    ));
             binding.recyclerViewBestSeller.setAdapter(new BestSellerAdapter(items));
             binding.progressBarBestSeller.setVisibility(View.GONE);
         });
