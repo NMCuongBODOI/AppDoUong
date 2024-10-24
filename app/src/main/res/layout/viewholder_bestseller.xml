@@ -34,6 +34,7 @@
         />
 
     <ImageView
+
         android:id="@+id/imageView6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -82,4 +83,14 @@
         app:layout_constraintTop_toBottomOf="@+id/ratingTxt"
         app:layout_constraintTop_toTopOf="@+id/ratingTxt"
         app:srcCompat="@drawable/star" />
+
+    <ImageView
+        android:layout_marginStart="-20dp"
+        android:layout_marginBottom="-10dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/add_svg"
+        app:layout_constraintBottom_toBottomOf="@+id/picBestSeller"
+        app:layout_constraintStart_toEndOf="@+id/picBestSeller"
+       />
 </androidx.constraintlayout.widget.ConstraintLayout>
