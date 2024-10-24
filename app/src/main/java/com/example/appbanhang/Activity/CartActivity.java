@@ -43,7 +43,7 @@ public class CartActivity extends BaseActivity {
     }
 
     private void initCartList() {
-        binding.cartView.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.HORIZONTAL,false));
+        binding.cartView.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.VERTICAL,false));
         binding.cartView.setAdapter(new CartAdapter(managmentCart.getListCart(), this, new ChangeNumberItemsListener() {
             @Override
             public void onChanged() {
