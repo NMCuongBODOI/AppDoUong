@@ -20,9 +20,9 @@
         <activity
             android:name=".Activity.CartActivity"
             android:exported="false" />
-        <activity
-            android:name=".Activity.DetailActivity"
-            android:exported="false" /> <!-- Khai báo MainActivity -->
+<!--        <activity-->
+<!--            android:name=".Activity.DetailActivity"-->
+<!--            android:exported="false" /> &lt;!&ndash; Khai báo MainActivity &ndash;&gt;-->
         <activity
             android:name=".Activity.MainActivity"
             android:exported="true">
