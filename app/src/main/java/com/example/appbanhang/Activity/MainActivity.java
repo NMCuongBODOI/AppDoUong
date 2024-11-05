@@ -7,6 +7,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Toast;
 
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -37,11 +38,11 @@ public class MainActivity extends BaseActivity {
         binding=ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         FirebaseApp.initializeApp(this);
-
+        bottomNavigation();
         initBanners();
         initCategory();
         initBestSeller();
-        bottomNavigation();
+
 
 
         Window window=getWindow();
@@ -52,16 +53,11 @@ public class MainActivity extends BaseActivity {
     }
 
     private void bottomNavigation() {
-        binding.cartBtn.setOnClickListener(view -> {
-            ManagmentCart managmentCart=new ManagmentCart(MainActivity.this);
-            if (!managmentCart.getListCart().isEmpty())
-            {
-                startActivity(new Intent(MainActivity.this,CartActivity.class));
-            }
-            else {
-                Toast.makeText(MainActivity.this, R.string.empty_cart,Toast.LENGTH_SHORT).show();
-            }
-        });
+        BottomNavigationFragment bottomNavigationFragment = new BottomNavigationFragment();
+        FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
+        fragmentTransaction.replace(R.id.fragment_bottom_navigation, bottomNavigationFragment);
+        fragmentTransaction.commit();
+
     }
 
     private void initBestSeller() {
