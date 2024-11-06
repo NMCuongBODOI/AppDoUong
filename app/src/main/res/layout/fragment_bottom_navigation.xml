@@ -15,18 +15,24 @@
             android:background="@drawable/white_bg"
             android:layout_gravity="bottom">
             <LinearLayout
+
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_gravity="center_vertical">
 
                 <LinearLayout
+                    android:id="@+id/llHome"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:orientation="vertical">
-
+                    <View
+                        android:id="@+id/strokeHome"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/white" />
                     <ImageView
-                        android:id="@+id/imageView3"
+                        android:id="@+id/btnHome"
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center"
@@ -34,17 +40,22 @@
                         app:srcCompat="@drawable/home" />
 
 
+
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/cartBtn"
+                    android:id="@+id/llCart"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:orientation="vertical">
-
+                    <View
+                        android:id="@+id/strokeCart"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/white" />
                     <ImageView
-
+                        android:id="@+id/cartBtn"
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center"
@@ -54,13 +65,18 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/llLike"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:orientation="vertical">
-
+                    <View
+                        android:id="@+id/strokeLike"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/white" />
                     <ImageView
-
+                        android:id="@+id/btnLike"
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center"
@@ -71,13 +87,19 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/llOrder"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:orientation="vertical">
+                    <View
+                        android:id="@+id/strokeMyOrder"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/white" />
 
                     <ImageView
-
+                        android:id="@+id/btnOrder"
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center"
@@ -86,13 +108,18 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/llProfie"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:orientation="vertical">
-
+                    <View
+                        android:id="@+id/strokeUser"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/white" />
                     <ImageView
-
+                        android:id="@+id/btnProfile"
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:layout_gravity="center"

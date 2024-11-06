@@ -28,15 +28,33 @@ public class BottomNavigationFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentBottomNavigationBinding.inflate(inflater,container,false);
-        setUpBottomNavigation();
+        if(getActivity() instanceof MainActivity){
+            setUpBottomNavigation();
+            binding.btnHome.setImageResource(R.drawable.home_active);
+            binding.strokeHome.setBackgroundColor(getResources().getColor(R.color.orange));
+        }else if(getActivity() instanceof CartActivity){
+            setUpBottomNavigation();
+            binding.cartBtn.setImageResource(R.drawable.cart_active);
+            binding.strokeCart.setBackgroundColor(getResources().getColor(R.color.orange));
+        }
+        clickToCarBtn();
+        clickToHomeBtn();
         return binding.getRoot();
 
     }
 
+    private void clickToHomeBtn() {
+        binding.llHome.setOnClickListener(view ->{
+            setUpBottomNavigation();
+            startActivity(new Intent(getActivity(),MainActivity.class));
+        });
+    }
 
 
-    private void setUpBottomNavigation() {
-       binding.cartBtn.setOnClickListener(view -> {
+    private void clickToCarBtn() {
+
+       binding.llCart.setOnClickListener(view -> {
+
             ManagmentCart managmentCart=new ManagmentCart(getActivity());
             if (!managmentCart.getListCart().isEmpty())
             {
@@ -45,6 +63,21 @@ public class BottomNavigationFragment extends Fragment {
             else {
                 Toast.makeText(getActivity(), R.string.empty_cart,Toast.LENGTH_SHORT).show();
             }
+           binding.cartBtn.setImageResource(R.drawable.cart_active);
         });
+
+    }
+
+    private void setUpBottomNavigation() {
+        binding.btnHome.setImageResource(R.drawable.home);
+        binding.cartBtn.setImageResource(R.drawable.cart);
+        binding.btnOrder.setImageResource(R.drawable.my_order);
+        binding.btnLike.setImageResource(R.drawable.user);
+        binding.btnLike.setImageResource(R.drawable.favorite);
+        binding.strokeCart.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeHome.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeLike.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeUser.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeMyOrder.setBackgroundColor(getResources().getColor(R.color.white));
     }
 }

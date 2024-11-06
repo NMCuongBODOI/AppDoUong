@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.appbanhang.Adapter.CartAdapter;
@@ -33,6 +34,7 @@ public class CartActivity extends BaseActivity {
         setVariable();
         initCartList();
         caculatorCart();
+        bottomNavigation();
 
         Window window=getWindow();
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
@@ -40,8 +42,15 @@ public class CartActivity extends BaseActivity {
         View decor=window.getDecorView();
         decor.setSystemUiVisibility(0);
 
-    }
 
+    }
+    private void bottomNavigation() {
+        BottomNavigationFragment bottomNavigationFragment = new BottomNavigationFragment();
+        FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
+        fragmentTransaction.replace(R.id.fragment_bottom_navigation, bottomNavigationFragment);
+        fragmentTransaction.commit();
+
+    }
     private void initCartList() {
         binding.cartView.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.VERTICAL,false));
         binding.cartView.setAdapter(new CartAdapter(managmentCart.getListCart(), this, new ChangeNumberItemsListener() {

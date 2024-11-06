@@ -212,5 +212,10 @@
                 android:text="@string/pay" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
+    <FrameLayout
+        android:id="@+id/fragment_bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        />
 </androidx.constraintlayout.widget.ConstraintLayout>
