@@ -59,11 +59,12 @@ public class BottomNavigationFragment extends Fragment {
             if (!managmentCart.getListCart().isEmpty())
             {
                 startActivity(new Intent(getActivity(),CartActivity.class));
+                binding.cartBtn.setImageResource(R.drawable.cart_active);
             }
             else {
                 Toast.makeText(getActivity(), R.string.empty_cart,Toast.LENGTH_SHORT).show();
             }
-           binding.cartBtn.setImageResource(R.drawable.cart_active);
+
         });
 
     }
