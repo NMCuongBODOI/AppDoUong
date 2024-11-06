@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.appbanhang.Helper.ManagmentCart;
@@ -48,6 +49,14 @@ public class BottomNavigationFragment extends Fragment {
             setUpBottomNavigation();
             startActivity(new Intent(getActivity(),MainActivity.class));
         });
+       binding.llProfie.setOnClickListener(new View.OnClickListener() {
+           @Override
+           public void onClick(View view) {
+               Intent intent=new Intent(getActivity(),ProfileActivity.class);
+               startActivity(intent);
+
+           }
+       });
     }
 
 

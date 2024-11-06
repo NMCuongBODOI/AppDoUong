@@ -52,6 +52,8 @@ public class MainActivity extends BaseActivity {
         decor.setSystemUiVisibility(0);
     }
 
+
+
     private void bottomNavigation() {
         BottomNavigationFragment bottomNavigationFragment = new BottomNavigationFragment();
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();

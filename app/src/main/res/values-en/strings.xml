@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-        <string name="app_name">App ban hang</string>
+        <string name="app_name">DrinkUp</string>
         <string name="cart">Cart</string>
         <string name="apply">Apply</string>
         <string name="price">Price</string>
