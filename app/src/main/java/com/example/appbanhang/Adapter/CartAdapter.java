@@ -84,6 +84,21 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
             }
         });
 
+        holder.binding.DelView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                managmentCart.DelItems(listItemSelected, position, new ChangeNumberItemsListener() {
+                    @Override
+                    public void onChanged() {
+                        notifyDataSetChanged();
+                        if (changeNumberItemsListener!=null)
+                        {
+                            changeNumberItemsListener.onChanged();
+                        }
+                    }
+                });
+            }
+        });
 
     }
 

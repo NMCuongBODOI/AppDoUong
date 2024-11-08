@@ -38,6 +38,13 @@ public class ManagmentCart {
         Toast.makeText(context, "Added to your Cart", Toast.LENGTH_SHORT).show();
     }
 
+    public void DelItems(ArrayList<ItemsModel> listItems, int position, ChangeNumberItemsListener listener) {
+        listItems.remove(position);
+        tinyDB.putListObject("CartList", listItems);
+        Toast.makeText(context, "Removed from your Cart", Toast.LENGTH_SHORT).show();
+        listener.onChanged();
+    }
+
     public ArrayList<ItemsModel> getListCart() {
         return tinyDB.getListObject("CartList");
     }
