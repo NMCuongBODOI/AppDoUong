@@ -71,7 +71,7 @@ public class ProfileActivity extends BaseActivity {
             public void onClick(View view) {
                 Intent intent=new Intent(ProfileActivity.this,InfoActivity.class);
                 startActivity(intent);
-                finish();
+
             }
         });
         binding.backPF.setOnClickListener(new View.OnClickListener() {
