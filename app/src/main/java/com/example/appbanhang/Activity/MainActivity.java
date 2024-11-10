@@ -9,6 +9,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Toast;
 
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -36,6 +37,7 @@ public class MainActivity extends BaseActivity {
     private ActivityMainBinding binding;
     private MainViewModel viewModel=new MainViewModel();
     private CartFragment cartFragment;
+    private ProfileFragment profileFragment;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,8 +48,10 @@ public class MainActivity extends BaseActivity {
         initBanners();
         initCategory();
         initBestSeller();
+        closeAllFragment();
         clickToCarBtn();
         clickToHomeBtn();
+        clickToProfileBtn();
         Window window=getWindow();
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -56,17 +60,25 @@ public class MainActivity extends BaseActivity {
 
 
     }
-
-    public void initCartFragment() {
-        cartFragment = new CartFragment();
+    private void closeAllFragment(){
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
-        fragmentTransaction.replace(R.id.fragment_cart, cartFragment);
-        fragmentTransaction.commit();
+        List<Fragment> fragments = getSupportFragmentManager().getFragments();
+        if (fragments != null) {
+            for (Fragment fragment : fragments) {
+                if (fragment != null) {
+                    fragmentTransaction.remove(fragment);
+                }
+            }
+            fragmentTransaction.commit();
+        }
     }
-    public void closeCartFragment(){
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-        fragmentTransaction.remove(cartFragment);
+
+
+
+    private void initFragment(Fragment fragment,int id){
+        closeAllFragment();
+        FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
+        fragmentTransaction.replace(id, fragment);
         fragmentTransaction.commit();
     }
 
@@ -117,20 +129,21 @@ public class MainActivity extends BaseActivity {
             binding.dotIndicator.attachTo(binding.viewPager2);
         }
     }
+    private void clickToProfileBtn() {
+        binding.btnProfile.setOnClickListener(view -> {
+            closeAllFragment();
+            profileFragment = new ProfileFragment();
+            initFragment(profileFragment,R.id.fragment_profile);
+            setUpBottomNavigation();
+            binding.btnProfile.setImageResource(R.drawable.user_active);
 
+        });
+    }
     private void clickToHomeBtn() {
         binding.llHome.setOnClickListener(view ->{
+            closeAllFragment();
             setUpBottomNavigation();
-            closeCartFragment();
             binding.btnHome.setImageResource(R.drawable.home_active);
-        });
-        binding.llProfie.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent=new Intent(MainActivity.this,ProfileActivity.class);
-                startActivity(intent);
-
-            }
         });
     }
 
@@ -142,7 +155,9 @@ public class MainActivity extends BaseActivity {
             ManagmentCart managmentCart=new ManagmentCart(this);
             if (!managmentCart.getListCart().isEmpty())
             {
-                initCartFragment();
+                closeAllFragment();
+                cartFragment = new CartFragment();
+                initFragment(cartFragment,R.id.fragment_cart);
                 setUpBottomNavigation();
                 binding.cartBtn.setImageResource(R.drawable.cart_active);
             }
@@ -158,7 +173,7 @@ public class MainActivity extends BaseActivity {
         binding.btnHome.setImageResource(R.drawable.home);
         binding.cartBtn.setImageResource(R.drawable.cart);
         binding.btnOrder.setImageResource(R.drawable.my_order);
-        binding.btnLike.setImageResource(R.drawable.user);
+        binding.btnProfile.setImageResource(R.drawable.user);
         binding.btnLike.setImageResource(R.drawable.favorite);
         binding.strokeCart.setBackgroundColor(getResources().getColor(R.color.white));
         binding.strokeHome.setBackgroundColor(getResources().getColor(R.color.white));

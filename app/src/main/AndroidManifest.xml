@@ -21,9 +21,6 @@
             android:name=".Activity.InfoActivity"
             android:exported="false" />
         <activity
-            android:name=".Activity.ProfileActivity"
-            android:exported="false" />
-        <activity
             android:name=".Activity.SplashActivity"
             android:exported="true">
             <intent-filter>

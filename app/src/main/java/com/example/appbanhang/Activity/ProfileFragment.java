@@ -1,38 +1,39 @@
 package com.example.appbanhang.Activity;
 
+import static androidx.core.app.ActivityCompat.finishAffinity;
+
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
-import com.example.appbanhang.R;
-import com.example.appbanhang.databinding.ActivityProfileBinding;
+import com.example.appbanhang.databinding.FragmentProfileBinding;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-public class ProfileActivity extends BaseActivity {
-    private ActivityProfileBinding binding;
+public class ProfileFragment extends Fragment {
+    private FragmentProfileBinding binding;
     private ProgressDialog progressDialog;
+
+    @Nullable
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        binding=ActivityProfileBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-        progressDialog=new ProgressDialog(this);
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        binding = FragmentProfileBinding.inflate(inflater,container,false);
+        progressDialog=new ProgressDialog(getContext());
         initNameView();
 
         initListener();
+        return binding.getRoot();
     }
-
     private void initNameView() {
         progressDialog.show();
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -61,15 +62,15 @@ public class ProfileActivity extends BaseActivity {
             @Override
             public void onClick(View view) {
                 FirebaseAuth.getInstance().signOut();
-                Intent intent=new Intent(ProfileActivity.this,LoginActivity.class);
+                Intent intent = new Intent(getActivity(), LoginActivity.class);
                 startActivity(intent);
-                finishAffinity();
+                getActivity().finishAffinity();
             }
         });
         binding.InfoPF.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent=new Intent(ProfileActivity.this,InfoActivity.class);
+                Intent intent = new Intent(getActivity(), InfoActivity.class);
                 startActivity(intent);
 
             }
@@ -77,9 +78,9 @@ public class ProfileActivity extends BaseActivity {
         binding.backPF.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent=new Intent(ProfileActivity.this,MainActivity.class);
+                Intent intent = new Intent(getActivity(), MainActivity.class);
                 startActivity(intent);
-                finishAffinity();
+                getActivity().finishAffinity();
             }
         });
 
@@ -101,7 +102,7 @@ public class ProfileActivity extends BaseActivity {
                     // Mở ứng dụng email
                     startActivity(Intent.createChooser(emailIntent, "Chọn ứng dụng email..."));
                 } catch (android.content.ActivityNotFoundException ex) {
-                    Toast.makeText(ProfileActivity.this, "Không tìm thấy ứng dụng email nào.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Không tìm thấy ứng dụng email nào.", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -129,6 +130,5 @@ public class ProfileActivity extends BaseActivity {
             }
         });
 
-
     }
-}
+    }

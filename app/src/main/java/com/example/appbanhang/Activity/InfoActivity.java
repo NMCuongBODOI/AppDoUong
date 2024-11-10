@@ -77,7 +77,7 @@ public class InfoActivity extends AppCompatActivity {
         binding.BackInfo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent=new Intent(InfoActivity.this,ProfileActivity.class);
+                Intent intent=new Intent(InfoActivity.this,MainActivity.class);
                 startActivity(intent);
                 finish();
             }
