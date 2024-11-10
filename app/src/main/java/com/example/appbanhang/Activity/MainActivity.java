@@ -2,11 +2,14 @@ package com.example.appbanhang.Activity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.transition.Slide;
+import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Toast;
 
+import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -32,34 +35,39 @@ import java.util.List;
 public class MainActivity extends BaseActivity {
     private ActivityMainBinding binding;
     private MainViewModel viewModel=new MainViewModel();
+    private CartFragment cartFragment;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding=ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        binding.btnHome.setImageResource(R.drawable.home_active);
         FirebaseApp.initializeApp(this);
-        bottomNavigation();
         initBanners();
         initCategory();
         initBestSeller();
-
-
-
+        clickToCarBtn();
+        clickToHomeBtn();
         Window window=getWindow();
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         View decor=window.getDecorView();
         decor.setSystemUiVisibility(0);
+
+
     }
 
-
-
-    private void bottomNavigation() {
-        BottomNavigationFragment bottomNavigationFragment = new BottomNavigationFragment();
+    public void initCartFragment() {
+        cartFragment = new CartFragment();
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
-        fragmentTransaction.replace(R.id.fragment_bottom_navigation, bottomNavigationFragment);
+        fragmentTransaction.replace(R.id.fragment_cart, cartFragment);
         fragmentTransaction.commit();
-
+    }
+    public void closeCartFragment(){
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+        fragmentTransaction.remove(cartFragment);
+        fragmentTransaction.commit();
     }
 
     private void initBestSeller() {
@@ -110,7 +118,54 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    private void clickToHomeBtn() {
+        binding.llHome.setOnClickListener(view ->{
+            setUpBottomNavigation();
+            closeCartFragment();
+            binding.btnHome.setImageResource(R.drawable.home_active);
+        });
+        binding.llProfie.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent=new Intent(MainActivity.this,ProfileActivity.class);
+                startActivity(intent);
 
+            }
+        });
+    }
+
+
+    private void clickToCarBtn() {
+
+        binding.llCart.setOnClickListener(view -> {
+
+            ManagmentCart managmentCart=new ManagmentCart(this);
+            if (!managmentCart.getListCart().isEmpty())
+            {
+                initCartFragment();
+                setUpBottomNavigation();
+                binding.cartBtn.setImageResource(R.drawable.cart_active);
+            }
+            else {
+                Toast.makeText(this, R.string.empty_cart,Toast.LENGTH_SHORT).show();
+            }
+
+        });
+
+    }
+
+    private void setUpBottomNavigation() {
+        binding.btnHome.setImageResource(R.drawable.home);
+        binding.cartBtn.setImageResource(R.drawable.cart);
+        binding.btnOrder.setImageResource(R.drawable.my_order);
+        binding.btnLike.setImageResource(R.drawable.user);
+        binding.btnLike.setImageResource(R.drawable.favorite);
+        binding.strokeCart.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeHome.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeLike.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeUser.setBackgroundColor(getResources().getColor(R.color.white));
+        binding.strokeMyOrder.setBackgroundColor(getResources().getColor(R.color.white));
+    }
 
 
 }

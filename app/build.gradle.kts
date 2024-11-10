@@ -53,6 +53,7 @@ dependencies {
     implementation("com.google.code.gson:gson:2.9.1")
     implementation("com.tbuonomo:dotsindicator:5.0")
     implementation(platform("com.google.firebase:firebase-bom:33.4.0"))
+    implementation ("com.google.android.material:material:1.9.0")
 
     // Add the dependency for the Firebase Authentication library
     // When using the BoM, you don't specify versions in Firebase library dependencies
