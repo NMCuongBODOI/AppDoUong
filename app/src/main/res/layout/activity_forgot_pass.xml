@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <!-- Tiêu đề -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Quên mật khẩu"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <!-- Mô tả ngắn -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Vui lòng nhập email của bạn. Chúng tôi sẽ gửi một liên kết để đặt lại mật khẩu."
+        android:textSize="16sp"
+        android:textColor="#666666"
+        android:gravity="center"
+        android:paddingBottom="24dp" />
+
+    <!-- Trường nhập email -->
+    <EditText
+        android:id="@+id/EmailResetPass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/orange_bg"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        android:padding="12dp"
+        android:textColor="#000000"
+        android:textColorHint="#999999" />
+
+    <!-- Nút gửi -->
+    <Button
+        android:id="@+id/sendResetLinkButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/orange"
+        android:padding="12dp"
+        android:text="Gửi liên kết đặt lại mật khẩu"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+    <!-- Nút quay lại -->
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#FFFFFF"
+        android:padding="12dp"
+        android:text="Quay lại"
+        android:textColor="@color/orange"
+        android:textStyle="bold" />
+</LinearLayout>
