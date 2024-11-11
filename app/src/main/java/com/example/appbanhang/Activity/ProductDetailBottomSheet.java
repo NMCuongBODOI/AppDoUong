@@ -68,7 +68,7 @@ public class ProductDetailBottomSheet extends BottomSheetDialogFragment {
         binding.AddCartBtn.setOnClickListener(view -> {
             item.setNumberInCart(numberOrder);
             managmentCart.insertItems(item);
-            Toast.makeText(getContext(), "Thêm vào giỏ hàng!", Toast.LENGTH_SHORT).show();
+
         });
         binding.backbtn.setOnClickListener(view -> dismiss()); // Đóng bottom sheet
     }

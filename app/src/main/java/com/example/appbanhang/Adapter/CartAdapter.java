@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,15 +15,22 @@ import com.example.appbanhang.Helper.ChangeNumberItemsListener;
 import com.example.appbanhang.Helper.ManagmentCart;
 import com.example.appbanhang.databinding.ViewholderCartBinding;
 import com.example.appbanhang.module.ItemsModel;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
     private ArrayList<ItemsModel> listItemSelected;
+
     private ManagmentCart managmentCart;
     private ChangeNumberItemsListener changeNumberItemsListener;
 
     public CartAdapter(ArrayList<ItemsModel> listItemSelected, Context context, ChangeNumberItemsListener changeNumberItemsListener) {
+
         this.listItemSelected = listItemSelected;
         this.changeNumberItemsListener = changeNumberItemsListener;
         this.managmentCart=new ManagmentCart(context);
@@ -87,18 +95,23 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
         holder.binding.DelView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                managmentCart.DelItems(listItemSelected, position, new ChangeNumberItemsListener() {
-                    @Override
-                    public void onChanged() {
-                        notifyDataSetChanged();
-                        if (changeNumberItemsListener!=null)
-                        {
+                int pos = position;
+                if (pos >= 0 && pos < listItemSelected.size()) {
+                    managmentCart.DelItems( listItemSelected, pos, new ChangeNumberItemsListener() {
+                        @Override
+                        public void onChanged() {
+                            notifyDataSetChanged();
+
                             changeNumberItemsListener.onChanged();
+
                         }
-                    }
-                });
+                    });
+
+                }
             }
         });
+
+
 
     }
 

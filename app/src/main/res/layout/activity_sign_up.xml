@@ -76,7 +76,7 @@
                 android:ems="10"
                 android:hint="Password"
                 android:imeOptions="actionNext"
-                android:inputType="text"
+                android:inputType="text|textPassword"
                 android:maxLength="100"
                 android:paddingLeft="10dp"
                 android:textColor="@color/black"
@@ -91,17 +91,23 @@
                 android:ems="10"
                 android:hint="Confirm Password"
                 android:imeOptions="actionDone"
-                android:inputType="text"
+                android:inputType="text|textPassword"
                 android:maxLength="100"
                 android:paddingLeft="10dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/brown" />
 
+            <CheckBox
+                android:id="@+id/CheckMKSignUp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hiện mật khẩu"
+                android:textColor="@color/black" />
+
             <TextView
                 android:id="@+id/SignUpBtn"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_marginTop="15dp"
                 android:background="@drawable/brown_bg2"
                 android:gravity="center"
                 android:text="Đăng ký"

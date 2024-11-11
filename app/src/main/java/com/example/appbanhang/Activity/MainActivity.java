@@ -153,8 +153,10 @@ public class MainActivity extends BaseActivity {
         binding.llCart.setOnClickListener(view -> {
 
             ManagmentCart managmentCart=new ManagmentCart(this);
+
             if (!managmentCart.getListCart().isEmpty())
             {
+
                 closeAllFragment();
                 cartFragment = new CartFragment();
                 initFragment(cartFragment,R.id.fragment_cart);

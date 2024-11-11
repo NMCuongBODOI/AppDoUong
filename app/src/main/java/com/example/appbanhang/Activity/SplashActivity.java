@@ -10,6 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.appbanhang.Helper.ManagmentCart;
 import com.example.appbanhang.R;
 import com.example.appbanhang.databinding.ActivityDetailBinding;
 import com.example.appbanhang.databinding.ActivityMainBinding;
@@ -20,6 +21,7 @@ import com.google.firebase.auth.FirebaseUser;
 
 public class SplashActivity extends BaseActivity{
     private ActivitySplashBinding binding;
+    private ManagmentCart managmentCart;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,6 +48,8 @@ public class SplashActivity extends BaseActivity{
             startActivity(intent);
         }
         else {
+            managmentCart=new ManagmentCart(SplashActivity.this);
+            managmentCart.initItems();
             Intent intent=new Intent(SplashActivity.this,MainActivity.class);
             startActivity(intent);
         }

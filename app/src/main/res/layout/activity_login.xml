@@ -76,7 +76,7 @@
                 android:ems="10"
                 android:hint="Password"
                 android:imeOptions="actionDone"
-                android:inputType="text"
+                android:inputType="text|textPassword"
                 android:maxLength="100"
                 android:paddingLeft="10dp"
                 android:textAlignment="textStart"
@@ -84,11 +84,38 @@
                 android:textColorHint="@color/brown"
                 android:textSize="20sp" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/CheckMK"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_weight="1"
+                    android:text="Hiện mật khẩu"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/ResetPass"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="right|center_vertical"
+                    android:paddingRight="10dp"
+                    android:text="Quên mật khẩu?"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    tools:layout_weight="1" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/Loginbtn"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_marginTop="15dp"
                 android:background="@drawable/brown_bg2"
                 android:gravity="center"
                 android:text="Đăng nhập"

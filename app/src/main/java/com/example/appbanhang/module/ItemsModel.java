@@ -2,6 +2,8 @@ package com.example.appbanhang.module;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ItemsModel implements Serializable {
     private String title;
@@ -80,4 +82,5 @@ public class ItemsModel implements Serializable {
     public void setCategoryId(int categoryId) {
         this.categoryId = categoryId;
     }
+
 }

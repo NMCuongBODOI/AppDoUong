@@ -5,10 +5,13 @@ import static android.content.ContentValues.TAG;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import android.util.Log;
+
+import com.example.appbanhang.R;
 import com.google.android.gms.tasks.Task;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.AuthResult;
@@ -44,6 +47,25 @@ public class SignUpActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 onClickSignUp();
+            }
+        });
+        binding.CheckMKSignUp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                binding.CheckMKSignUp.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                    if (isChecked) {
+                        // Nếu checkbox được tích, hiển thị mật khẩu và chuyển màu thành xanh
+                        binding.edtPass.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                        binding.edtConfirmPass.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                        binding.CheckMKSignUp.setButtonTintList(getResources().getColorStateList(R.color.blue));
+                    } else {
+                        // Nếu checkbox bỏ tích, ẩn mật khẩu và chuyển màu về xám
+                        binding.edtPass.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                        binding.edtConfirmPass.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                        binding.CheckMKSignUp.setButtonTintList(getResources().getColorStateList(R.color.grey)); // Chuyển màu xám
+                    }
+                    binding.edtPass.setSelection(binding.edtPass.length());
+                });
             }
         });
     }
