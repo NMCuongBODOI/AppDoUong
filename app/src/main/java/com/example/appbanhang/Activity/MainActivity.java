@@ -3,6 +3,7 @@ package com.example.appbanhang.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.transition.Slide;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -57,20 +58,20 @@ public class MainActivity extends BaseActivity {
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         View decor=window.getDecorView();
         decor.setSystemUiVisibility(0);
+        profileFragment = new ProfileFragment();
+        cartFragment = new CartFragment();
 
 
     }
     private void closeAllFragment(){
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
         List<Fragment> fragments = getSupportFragmentManager().getFragments();
-        if (fragments != null) {
-            for (Fragment fragment : fragments) {
-                if (fragment != null) {
-                    fragmentTransaction.remove(fragment);
-                }
+        for (Fragment fragment : fragments) {
+            if (fragment == cartFragment || fragment == profileFragment) {
+                fragmentTransaction.remove(fragment);
             }
-            fragmentTransaction.commit();
         }
+        fragmentTransaction.commit();
     }
 
 
@@ -132,7 +133,6 @@ public class MainActivity extends BaseActivity {
     private void clickToProfileBtn() {
         binding.btnProfile.setOnClickListener(view -> {
             closeAllFragment();
-            profileFragment = new ProfileFragment();
             initFragment(profileFragment,R.id.fragment_profile);
             setUpBottomNavigation();
             binding.btnProfile.setImageResource(R.drawable.user_active);
@@ -158,7 +158,6 @@ public class MainActivity extends BaseActivity {
             {
 
                 closeAllFragment();
-                cartFragment = new CartFragment();
                 initFragment(cartFragment,R.id.fragment_cart);
                 setUpBottomNavigation();
                 binding.cartBtn.setImageResource(R.drawable.cart_active);
