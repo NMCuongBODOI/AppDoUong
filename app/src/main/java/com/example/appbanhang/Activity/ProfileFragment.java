@@ -15,6 +15,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.bumptech.glide.Glide;
+import com.example.appbanhang.R;
 import com.example.appbanhang.databinding.FragmentProfileBinding;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -30,10 +32,18 @@ public class ProfileFragment extends Fragment {
         binding = FragmentProfileBinding.inflate(inflater,container,false);
         progressDialog=new ProgressDialog(getContext());
         initNameView();
-
+        loadAvatar();
         initListener();
         return binding.getRoot();
     }
+
+    private void loadAvatar() {
+        Glide.with(this)
+                .load(R.drawable.avartar_default)
+                .circleCrop()
+                .into(binding.avatar);
+    }
+
     private void initNameView() {
         progressDialog.show();
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -129,6 +139,7 @@ public class ProfileFragment extends Fragment {
                 }
             }
         });
+
 
     }
     }

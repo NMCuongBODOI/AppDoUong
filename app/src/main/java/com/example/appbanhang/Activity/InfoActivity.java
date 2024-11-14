@@ -14,6 +14,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.example.appbanhang.R;
 import com.example.appbanhang.databinding.ActivityInfoBinding;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -23,6 +25,8 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,6 +34,8 @@ import java.util.Map;
 public class InfoActivity extends AppCompatActivity {
     private ActivityInfoBinding binding;
     private ProgressDialog progressDialog;
+    private static final int PICK_IMAGE_REQUEST = 1;
+    private Uri imageUri;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,7 +43,13 @@ public class InfoActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         progressDialog=new ProgressDialog(this);
         initListener();
-
+        loadAvatar();
+    }
+    private void loadAvatar() {
+        Glide.with(this)
+                .load(R.drawable.avartar_default)
+                .circleCrop()
+                .into(binding.avatar);
     }
 
     private void initListener() {
@@ -83,7 +95,6 @@ public class InfoActivity extends AppCompatActivity {
             }
         });
     }
-
     private void UpdateInfo() {
         String strName=binding.NameInfo.getText().toString().trim();
         String strGender=binding.GenderInfo.getText().toString().trim();
@@ -129,4 +140,6 @@ public class InfoActivity extends AppCompatActivity {
                     Toast.makeText(this, "Vui lòng điền thông tin!", Toast.LENGTH_SHORT).show();
                 });
     }
+
+
 }
