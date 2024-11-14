@@ -33,7 +33,7 @@ public class SplashActivity extends BaseActivity{
             public void run() {
                 nextActivity();
             }
-        },2000);
+        },3320);
 
 
     }
