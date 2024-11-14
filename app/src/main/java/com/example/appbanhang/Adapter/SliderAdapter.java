@@ -57,7 +57,8 @@ public class SliderAdapter extends RecyclerView.Adapter<SliderAdapter.SliderView
 
         public SliderViewHolder(@NonNull View itemView) {
             super(itemView);
-            imageView = itemView.findViewById(R.id.imageSlide); // Sử dụng đúng ID của ImageView
+            imageView = itemView.findViewById(R.id.imageSlide);
+            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         }
 
         public void setImage(SliderModel sliderModel, Context context) {
