@@ -1,4 +1,4 @@
-package com.example.appbanhang.module;
+package com.example.appbanhang.model;
 
 public class CategoryModel {
     private String title;

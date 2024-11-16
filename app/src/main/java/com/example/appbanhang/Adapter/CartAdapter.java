@@ -4,7 +4,6 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,14 +13,9 @@ import com.bumptech.glide.request.RequestOptions;
 import com.example.appbanhang.Helper.ChangeNumberItemsListener;
 import com.example.appbanhang.Helper.ManagmentCart;
 import com.example.appbanhang.databinding.ViewholderCartBinding;
-import com.example.appbanhang.module.ItemsModel;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.SetOptions;
+import com.example.appbanhang.model.ItemsModel;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
     private ArrayList<ItemsModel> listItemSelected;

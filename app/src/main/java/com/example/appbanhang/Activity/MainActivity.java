@@ -1,17 +1,12 @@
 package com.example.appbanhang.Activity;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.transition.Slide;
-import android.util.Log;
-import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -28,7 +23,7 @@ import com.example.appbanhang.ViewModel.MainViewModel;
 
 import com.example.appbanhang.databinding.ActivityMainBinding;
 
-import com.example.appbanhang.module.SliderModel;
+import com.example.appbanhang.model.SliderModel;
 import com.google.firebase.FirebaseApp;
 
 

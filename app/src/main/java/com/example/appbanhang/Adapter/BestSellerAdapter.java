@@ -1,10 +1,7 @@
 package com.example.appbanhang.Adapter;
 
 import android.content.Context;
-import android.content.Intent;
-import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -17,11 +14,8 @@ import com.bumptech.glide.request.RequestOptions;
 //import com.example.appbanhang.Activity.DetailActivity;
 
 import com.example.appbanhang.Activity.ProductDetailBottomSheet;
-import com.example.appbanhang.Helper.ManagmentCart;
 import com.example.appbanhang.databinding.ViewholderBestsellerBinding;
-import com.example.appbanhang.databinding.ViewholderCategoryBinding;
-import com.example.appbanhang.module.ItemsModel;
-import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.example.appbanhang.model.ItemsModel;
 
 import java.util.List;
 

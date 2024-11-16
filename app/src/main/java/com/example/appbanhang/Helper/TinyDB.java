@@ -32,7 +32,7 @@ import android.text.TextUtils;
 import android.util.Log;
 
 import com.google.gson.Gson;
-import com.example.appbanhang.module.ItemsModel;
+import com.example.appbanhang.model.ItemsModel;
 
 import java.io.File;
 import java.io.FileOutputStream;

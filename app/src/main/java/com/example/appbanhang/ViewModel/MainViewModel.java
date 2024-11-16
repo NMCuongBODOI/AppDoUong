@@ -5,9 +5,9 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.appbanhang.module.CategoryModel;
-import com.example.appbanhang.module.ItemsModel;
-import com.example.appbanhang.module.SliderModel;
+import com.example.appbanhang.model.CategoryModel;
+import com.example.appbanhang.model.ItemsModel;
+import com.example.appbanhang.model.SliderModel;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;

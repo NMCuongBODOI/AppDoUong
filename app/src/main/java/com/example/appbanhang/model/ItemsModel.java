@@ -1,9 +1,7 @@
-package com.example.appbanhang.module;
+package com.example.appbanhang.model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class ItemsModel implements Serializable {
     private String title;

@@ -14,7 +14,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CenterInside;
 import com.bumptech.glide.request.RequestOptions;
 import com.example.appbanhang.R;
-import com.example.appbanhang.module.SliderModel;
+import com.example.appbanhang.model.SliderModel;
 
 import java.util.List;
 
