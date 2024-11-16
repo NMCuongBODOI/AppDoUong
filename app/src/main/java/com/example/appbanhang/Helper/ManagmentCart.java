@@ -29,7 +29,7 @@ public class ManagmentCart {
         this.context = context;
     }
 
-    private interface OnDataLoadedCallback {
+    public interface OnDataLoadedCallback {
         void onDataLoaded(List<ItemsModel> items);
     }
     public void initItems() {

@@ -1,11 +1,18 @@
 package com.example.appbanhang.Activity;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -23,10 +30,18 @@ import com.example.appbanhang.ViewModel.MainViewModel;
 
 import com.example.appbanhang.databinding.ActivityMainBinding;
 
+import com.example.appbanhang.model.ItemsModel;
 import com.example.appbanhang.model.SliderModel;
 import com.google.firebase.FirebaseApp;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class MainActivity extends BaseActivity {
@@ -34,6 +49,8 @@ public class MainActivity extends BaseActivity {
     private MainViewModel viewModel=new MainViewModel();
     private CartFragment cartFragment;
     private ProfileFragment profileFragment;
+    private ManagmentCart managmentCart;
+    private BestSellerAdapter bestSellerAdapter;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,6 +72,8 @@ public class MainActivity extends BaseActivity {
         decor.setSystemUiVisibility(0);
         profileFragment = new ProfileFragment();
         cartFragment = new CartFragment();
+        managmentCart = new ManagmentCart(this);
+        search();
 
 
     }
@@ -82,7 +101,8 @@ public class MainActivity extends BaseActivity {
         binding.progressBarBestSeller.setVisibility(View.VISIBLE);
         viewModel.getBestSeller().observe(this,items->{
             binding.recyclerViewBestSeller.setLayoutManager(new GridLayoutManager(this,2));
-            binding.recyclerViewBestSeller.setAdapter(new BestSellerAdapter(items));
+            bestSellerAdapter =new BestSellerAdapter(items);
+            binding.recyclerViewBestSeller.setAdapter(bestSellerAdapter);
             binding.progressBarBestSeller.setVisibility(View.GONE);
         });
         viewModel.loadBestSeller();
@@ -177,6 +197,51 @@ public class MainActivity extends BaseActivity {
         binding.strokeUser.setBackgroundColor(getResources().getColor(R.color.white));
         binding.strokeMyOrder.setBackgroundColor(getResources().getColor(R.color.white));
     }
+
+    private void searchItem(String searchText) {
+        if (searchText.isEmpty()) {
+            return; // Không tìm kiếm khi input trống
+        }
+
+        managmentCart.getFullList(new ManagmentCart.OnDataLoadedCallback() {
+            @Override
+            public void onDataLoaded(List<ItemsModel> items) {
+                ArrayList<ItemsModel> filteredItems = new ArrayList<>();
+
+                for (ItemsModel item : items) {
+                    if (item.getTitle() != null && item.getTitle().toLowerCase().contains(searchText.toLowerCase())) {
+                        filteredItems.add(item);
+                        Log.d("TAG", "onDataLoaded: "+item.getTitle());
+                    }
+                }
+                if (!filteredItems.isEmpty()) {
+                    bestSellerAdapter.updateData(filteredItems);
+
+                } else {
+                    Toast.makeText(getApplicationContext(), "Không tìm thấy kết quả", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    private void search() {
+        binding.edtSearch.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    String searchText = binding.edtSearch.getText().toString().trim();
+                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                    if (imm != null) {
+                        imm.hideSoftInputFromWindow(binding.edtSearch.getWindowToken(), 0);
+                    }
+                    searchItem(searchText);
+                    return true;
+                }
+                return false;
+            }
+        });
+    }
+
 
 
 }

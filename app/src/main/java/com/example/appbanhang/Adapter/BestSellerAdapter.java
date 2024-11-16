@@ -69,4 +69,10 @@ public class BestSellerAdapter extends RecyclerView.Adapter<BestSellerAdapter.Vi
             this.binding=binding;
         }
     }
+    public void updateData(List<ItemsModel> list){
+        items.clear();
+        items.addAll(list);
+        notifyDataSetChanged();
+
+    }
 }

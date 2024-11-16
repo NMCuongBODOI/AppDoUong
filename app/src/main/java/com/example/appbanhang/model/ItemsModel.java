@@ -12,6 +12,7 @@ public class ItemsModel implements Serializable {
     private double rating;
     private int numberInCart;
     private int categoryId;
+    private String type;
 
     public ItemsModel() {
 
@@ -80,5 +81,6 @@ public class ItemsModel implements Serializable {
     public void setCategoryId(int categoryId) {
         this.categoryId = categoryId;
     }
+    public String getType() {return type;}
 
 }
