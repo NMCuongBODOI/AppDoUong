@@ -13,6 +13,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -101,18 +102,34 @@ public class MainActivity extends BaseActivity {
             }
         });
     }
+    private void initCategory(){
+        binding.tvCoffee.setTextColor(getResources().getColor(R.color.darkGrey));
+        binding.tvJuice.setTextColor(getResources().getColor(R.color.darkGrey));
+        binding.tvMilkTea.setTextColor(getResources().getColor(R.color.darkGrey));
+        binding.tvCocktail.setTextColor(getResources().getColor(R.color.darkGrey));
+
+    }
     private void categoryListener() {
         binding.btnCoffee.setOnClickListener(View->{
             getListByConditionType("coffee");
+            initCategory();
+            binding.tvCoffee.setTextColor(getResources().getColor(R.color.orange));
+
         });
         binding.btnMilkTea.setOnClickListener(View->{
                 getListByConditionType("tea");
+                initCategory();
+              binding.tvMilkTea.setTextColor(getResources().getColor(R.color.orange));
         });
         binding.btnJuice.setOnClickListener(View->{
             getListByConditionType("juice");
+            initCategory();
+            binding.tvJuice.setTextColor(getResources().getColor(R.color.orange));
         });
         binding.btnCocktail.setOnClickListener(View->{
             getListByConditionType("cocktail");
+            initCategory();
+            binding.tvCocktail.setTextColor(getResources().getColor(R.color.orange));
         });
 
     }

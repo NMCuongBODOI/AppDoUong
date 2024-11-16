@@ -171,6 +171,7 @@
                      android:orientation="horizontal"
                      >
                      <LinearLayout
+                         android:id="@+id/btnCoffee"
                          android:gravity="center"
                          android:layout_weight="1"
                          android:layout_margin="8dp"
@@ -178,12 +179,12 @@
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content">
                          <ImageView
-                             android:id="@+id/btnCoffee"
                              android:src="@drawable/caphe"
                              android:scaleType="centerCrop"
                              android:layout_width="50dp"
                              android:layout_height="50dp"/>
                          <TextView
+                             android:id="@+id/tvCoffee"
                              android:textSize="16sp"
                              android:text="Cà phê"
                              android:layout_width="wrap_content"
@@ -191,6 +192,7 @@
 
                      </LinearLayout>
                      <LinearLayout
+                         android:id="@+id/btnMilkTea"
                          android:gravity="center"
                          android:layout_weight="1"
                          android:layout_margin="8dp"
@@ -198,12 +200,12 @@
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content">
                          <ImageView
-                             android:id="@+id/btnMilkTea"
                              android:src="@drawable/milk_tea"
                              android:scaleType="fitCenter"
                              android:layout_width="50dp"
                              android:layout_height="50dp"/>
                          <TextView
+                             android:id="@+id/tvMilkTea"
                              android:textSize="16sp"
                              android:text="Trà sữa"
                              android:layout_width="wrap_content"
@@ -211,6 +213,7 @@
 
                      </LinearLayout>
                      <LinearLayout
+                         android:id="@+id/btnJuice"
                          android:gravity="center"
                          android:layout_weight="1"
                          android:layout_margin="8dp"
@@ -218,19 +221,20 @@
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content">
                          <ImageView
-                             android:id="@+id/btnJuice"
                              android:src="@drawable/juice"
                              android:scaleType="fitCenter"
                              android:layout_width="50dp"
                              android:layout_height="50dp"/>
                          <TextView
+                             android:id="@+id/tvJuice"
                              android:textSize="16sp"
-                             android:text="Nuoc ép"
+                             android:text="Nước ép"
                              android:layout_width="wrap_content"
                              android:layout_height="wrap_content"/>
 
                      </LinearLayout>
                      <LinearLayout
+                         android:id="@+id/btnCocktail"
                          android:gravity="center"
                          android:layout_weight="1"
                          android:layout_margin="8dp"
@@ -238,12 +242,12 @@
                          android:layout_width="wrap_content"
                          android:layout_height="wrap_content">
                          <ImageView
-                             android:id="@+id/btnCocktail"
                              android:src="@drawable/cocktail"
                              android:scaleType="fitCenter"
                              android:layout_width="50dp"
                              android:layout_height="50dp"/>
                          <TextView
+                             android:id="@+id/tvCocktail"
                              android:textSize="16sp"
                              android:text="Cocktail"
                              android:layout_width="wrap_content"
