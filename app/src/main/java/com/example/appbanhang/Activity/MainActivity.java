@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.CompositePageTransformer;
 import androidx.viewpager2.widget.MarginPageTransformer;
 
+import com.bumptech.glide.Glide;
 import com.example.appbanhang.Adapter.BestSellerAdapter;
 import com.example.appbanhang.Adapter.CategoryAdapter;
 import com.example.appbanhang.Adapter.SliderAdapter;
@@ -61,12 +62,12 @@ public class MainActivity extends BaseActivity {
         binding.btnHome.setImageResource(R.drawable.home_active);
         FirebaseApp.initializeApp(this);
         initBanners();
-        initCategory();
         initBestSeller();
         closeAllFragment();
         clickToCarBtn();
         clickToHomeBtn();
         clickToProfileBtn();
+        categoryListener();
         Window window=getWindow();
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -79,6 +80,43 @@ public class MainActivity extends BaseActivity {
 
 
     }
+    private void getListByConditionType(String s){
+        managmentCart.getFullList(new ManagmentCart.OnDataLoadedCallback() {
+            @Override
+            public void onDataLoaded(List<ItemsModel> items) {
+                ArrayList<ItemsModel> filteredItems = new ArrayList<>();
+
+                for (ItemsModel item : items) {
+                    if (item.getType().equals(s)) {
+                        filteredItems.add(item);
+                    }
+                }
+                if (!filteredItems.isEmpty()) {
+                    bestSellerAdapter.updateData(filteredItems);
+                    binding.tvTitle.setText("Các sản phẩm "+s);
+
+                } else {
+                    Toast.makeText(getApplicationContext(), "Không tìm thấy kết quả", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+    private void categoryListener() {
+        binding.btnCoffee.setOnClickListener(View->{
+            getListByConditionType("coffee");
+        });
+        binding.btnMilkTea.setOnClickListener(View->{
+                getListByConditionType("tea");
+        });
+        binding.btnJuice.setOnClickListener(View->{
+            getListByConditionType("juice");
+        });
+        binding.btnCocktail.setOnClickListener(View->{
+            getListByConditionType("cocktail");
+        });
+
+    }
+
     private void closeAllFragment(){
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
         List<Fragment> fragments = getSupportFragmentManager().getFragments();
@@ -110,16 +148,6 @@ public class MainActivity extends BaseActivity {
         viewModel.loadBestSeller();
     }
 
-    private void initCategory() {
-        binding.progressBarCategory.setVisibility(View.VISIBLE);
-        viewModel.getCategory().observe(this,items->{
-            binding.recyclerViewCatogary.setLayoutManager(new LinearLayoutManager(this,
-                    LinearLayoutManager.HORIZONTAL,false));
-            binding.recyclerViewCatogary.setAdapter(new CategoryAdapter(items));
-            binding.progressBarCategory.setVisibility(View.GONE);
-        });
-        viewModel.loadCategory();
-    }
 
     private void initBanners()
     {

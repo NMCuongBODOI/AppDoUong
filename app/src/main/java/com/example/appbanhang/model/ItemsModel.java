@@ -81,6 +81,6 @@ public class ItemsModel implements Serializable {
     public void setCategoryId(int categoryId) {
         this.categoryId = categoryId;
     }
-    public String getType() {return type;}
+    public String getType() {return this.type;}
 
 }
