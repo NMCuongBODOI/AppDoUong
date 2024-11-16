@@ -40,9 +40,11 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class MainActivity extends BaseActivity {
     private ActivityMainBinding binding;
@@ -197,10 +199,9 @@ public class MainActivity extends BaseActivity {
         binding.strokeUser.setBackgroundColor(getResources().getColor(R.color.white));
         binding.strokeMyOrder.setBackgroundColor(getResources().getColor(R.color.white));
     }
-
     private void searchItem(String searchText) {
         if (searchText.isEmpty()) {
-            return; // Không tìm kiếm khi input trống
+            return;
         }
 
         managmentCart.getFullList(new ManagmentCart.OnDataLoadedCallback() {
@@ -211,7 +212,6 @@ public class MainActivity extends BaseActivity {
                 for (ItemsModel item : items) {
                     if (item.getTitle() != null && item.getTitle().toLowerCase().contains(searchText.toLowerCase())) {
                         filteredItems.add(item);
-                        Log.d("TAG", "onDataLoaded: "+item.getTitle());
                     }
                 }
                 if (!filteredItems.isEmpty()) {
@@ -234,7 +234,9 @@ public class MainActivity extends BaseActivity {
                     if (imm != null) {
                         imm.hideSoftInputFromWindow(binding.edtSearch.getWindowToken(), 0);
                     }
-                    searchItem(searchText);
+                    searchItem(searchText.trim());
+                    binding.edtSearch.setText("");
+                    binding.tvTitle.setText("Các sản phẩm "+searchText);
                     return true;
                 }
                 return false;

@@ -67,7 +67,7 @@ public class ProductDetailBottomSheet extends BottomSheetDialogFragment {
         binding.AddCartBtn.setOnClickListener(view -> {
             item.setNumberInCart(numberOrder);
             managmentCart.insertItems(item);
-
+            dismiss();
         });
         binding.backbtn.setOnClickListener(view -> dismiss()); // Đóng bottom sheet
     }
