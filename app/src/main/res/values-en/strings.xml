@@ -25,4 +25,5 @@
         <string name="search_anything">Search anything...</string>
         <string name="welcome">Welcome</string>
         <string name="delete">Delete</string>
+    <string name="personal_information">Personal Information</string>
 </resources>
