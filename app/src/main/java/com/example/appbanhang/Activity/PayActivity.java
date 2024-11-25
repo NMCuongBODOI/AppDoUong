@@ -95,7 +95,7 @@ public class PayActivity extends BaseActivity {
             String[]list=total.split("\\s+");
             int totalAmount=Integer.parseInt(list[1])-Integer.parseInt(list[0])+10000;
             int totalAmount1=1000;
-            JSONObject data = orderApi.createOrder(String.valueOf(totalAmount1));
+            JSONObject data = orderApi.createOrder(String.valueOf(totalAmount));
             String code = data.getString("return_code");
             Log.d("test",code);
             if (code.equals("1")) {
@@ -104,7 +104,7 @@ public class PayActivity extends BaseActivity {
                 ZaloPaySDK.getInstance().payOrder(PayActivity.this, token, "demozpdk://app", new PayOrderListener() {
                     @Override
                     public void onPaymentSucceeded(String s, String s1, String s2) {
-                        saveInvoice(NameUser,totalAmount1,"Đã thanh toán");
+                        saveInvoice(NameUser,totalAmount,"Đã thanh toán");
                         Intent intent=new Intent(PayActivity.this,DoneActivity.class);
                         startActivity(intent);
                     }
