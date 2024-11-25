@@ -10,6 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.appbanhang.Activity.InvoiceListActivity;
 import com.example.appbanhang.R;
 import com.example.appbanhang.databinding.ActivityAdminMainBinding;
 
@@ -43,6 +44,13 @@ public class AdminMainActivity extends BaseActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(AdminMainActivity.this,MainActivity.class));
+            }
+        });
+        binding.showInvoicesButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent=new Intent(AdminMainActivity.this, InvoiceListActivity.class);
+                startActivity(intent);
             }
         });
     }

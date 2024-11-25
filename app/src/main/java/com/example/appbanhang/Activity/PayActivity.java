@@ -23,12 +23,17 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import org.json.JSONObject;
 
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+
 import vn.zalopay.sdk.ZaloPayError;
 import vn.zalopay.sdk.ZaloPaySDK;
 import vn.zalopay.sdk.listeners.PayOrderListener;
 
 public class PayActivity extends BaseActivity {
     private ActivityPayBinding binding;
+    private String NameUser="";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -76,7 +81,7 @@ public class PayActivity extends BaseActivity {
 
                         String name = documentSnapshot.getString("name");
                         String gender = documentSnapshot.getString("gender");
-
+                        NameUser=name;
                         String phone = documentSnapshot.getString("phone");
 
                     }
@@ -89,7 +94,8 @@ public class PayActivity extends BaseActivity {
             String total = getIntent().getStringExtra("totalAmount");
             String[]list=total.split("\\s+");
             int totalAmount=Integer.parseInt(list[1])-Integer.parseInt(list[0])+10000;
-            JSONObject data = orderApi.createOrder(String.valueOf(totalAmount));
+            int totalAmount1=1000;
+            JSONObject data = orderApi.createOrder(String.valueOf(totalAmount1));
             String code = data.getString("return_code");
             Log.d("test",code);
             if (code.equals("1")) {
@@ -98,6 +104,7 @@ public class PayActivity extends BaseActivity {
                 ZaloPaySDK.getInstance().payOrder(PayActivity.this, token, "demozpdk://app", new PayOrderListener() {
                     @Override
                     public void onPaymentSucceeded(String s, String s1, String s2) {
+                        saveInvoice(NameUser,totalAmount1,"Đã thanh toán");
                         Intent intent=new Intent(PayActivity.this,DoneActivity.class);
                         startActivity(intent);
                     }
@@ -117,5 +124,19 @@ public class PayActivity extends BaseActivity {
         }
 
 
+    }
+    private void saveInvoice(String userName, int paymentAmount, String status) {
+        FirebaseFirestore db=FirebaseFirestore.getInstance();
+        String documentId =  userName;
+        Date ngayThanhToan = new Date();
+        Map<String, Object> invoiceData = new HashMap<>();
+        invoiceData.put("ten_user", userName);
+        invoiceData.put("so_tien_thanh_toan", paymentAmount);
+        invoiceData.put("trang_thai", status);
+        invoiceData.put("ngay_thanh_toan", ngayThanhToan);
+        db.collection("Invoices").document(documentId)
+                .set(invoiceData)
+                .addOnSuccessListener(aVoid -> Log.d("test", "Hóa đơn đã được lưu thành công!"))
+                .addOnFailureListener(e -> Log.w("test", "Lỗi khi lưu hóa đơn", e));
     }
 }

@@ -26,6 +26,12 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
         android:text="Thêm dữ liệu voucher" />
+    <Button
+        android:id="@+id/showInvoicesButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Hiển thị danh sách hóa đơn" />
 
     <View
         android:layout_width="match_parent"
