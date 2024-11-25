@@ -23,6 +23,8 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class LoginActivity extends BaseActivity {
     private ActivityLoginBinding binding;
@@ -77,19 +79,21 @@ public class LoginActivity extends BaseActivity {
     }
 
     private void onClickLogin() {
-        String strEmail=binding.LoginMailedt.getText().toString().trim();
-        String strPass=binding.LoginPassedt.getText().toString().trim();
+        String strEmail = binding.LoginMailedt.getText().toString().trim();
+        String strPass = binding.LoginPassedt.getText().toString().trim();
+
         // Kiểm tra nếu email hoặc mật khẩu rỗng
         if (strEmail.isEmpty()) {
             Toast.makeText(this, "Vui lòng nhập địa chỉ email", Toast.LENGTH_SHORT).show();
-            return; // Kết thúc hàm nếu email không hợp lệ
+            return;
         }
 
         if (strPass.isEmpty()) {
             Toast.makeText(this, "Vui lòng nhập mật khẩu", Toast.LENGTH_SHORT).show();
-            return; // Kết thúc hàm nếu mật khẩu không hợp lệ
+            return;
         }
-        FirebaseAuth auth=FirebaseAuth.getInstance();
+
+        FirebaseAuth auth = FirebaseAuth.getInstance();
         progressDialog.show();
         auth.signInWithEmailAndPassword(strEmail, strPass)
                 .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
@@ -97,33 +101,63 @@ public class LoginActivity extends BaseActivity {
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         progressDialog.dismiss();
                         if (task.isSuccessful()) {
-                            // Sign in success, update UI with the signed-in user's information
+                            // Đăng nhập thành công
+                            Toast.makeText(LoginActivity.this, "Dang nhap thanh cong", Toast.LENGTH_SHORT).show();
 
                             FirebaseUser user = auth.getCurrentUser();
-                            updateUI(user);
+                            FirebaseFirestore db = FirebaseFirestore.getInstance();
+                            if (user != null) {
+                                checkRoleUser(user,db);
+                            }
                             ManagmentCart cartManager = new ManagmentCart(LoginActivity.this);
                             cartManager.resetTinyDB();
                             cartManager.initItems();
                         } else {
-                            // If sign in fails, display a message to the user.
-
-                            Toast.makeText(LoginActivity.this, "Tài khoản hoặc mật khẩu vừa nhập chưa chính xác",
-                                    Toast.LENGTH_SHORT).show();
-
+                            // Đăng nhập thất bại
+                            Toast.makeText(LoginActivity.this, "Tài khoản hoặc mật khẩu vừa nhập chưa chính xác", Toast.LENGTH_SHORT).show();
                         }
                     }
                 });
     }
 
-    private void updateUI(FirebaseUser user) {
+    private void checkRoleUser(FirebaseUser user,FirebaseFirestore db) {
 
-        if (user != null) {
-            Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-            startActivity(intent);
-            finishAffinity();
-        } else {
-            Toast.makeText(this, "Vui lòng thử lại.", Toast.LENGTH_SHORT).show();
-        }
+        String userId= user.getUid();
+
+
+        db.collection("users").document(userId).get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+
+                        String role=documentSnapshot.getString("role");
+                        if (role !=null && role.equals("admin"))
+                        {
+                            Intent intent=new Intent(LoginActivity.this,AdminMainActivity.class);
+                            startActivity(intent);
+                            finishAffinity();
+                        }
+                        else
+                        {
+                            Intent intent=new Intent(LoginActivity.this,MainActivity.class);
+                            startActivity(intent);
+                            finishAffinity();
+                        }
+                    }
+                        else
+                        {
+                            Intent intent=new Intent(LoginActivity.this,MainActivity.class);
+                            startActivity(intent);
+                            finishAffinity();
+                        }
+
+
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(LoginActivity.this, "Vui long thu lai sau", Toast.LENGTH_SHORT).show();
+
+                });
     }
+
+
+
 }

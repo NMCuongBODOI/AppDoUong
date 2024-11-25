@@ -68,19 +68,21 @@
                 android:orientation="horizontal">
 
                 <EditText
-                    android:id="@+id/editTextText2"
+                    android:id="@+id/VoucherEdt"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:ems="10"
                     android:background="#00000000"
+                    android:ems="10"
+                    android:hint="Nhập mã giảm giá"
+                    android:imeOptions="actionDone"
                     android:inputType="text"
                     android:paddingStart="8dp"
-                    android:textSize="14sp"
-                    android:hint="Nhập mã giảm giá"/>
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/button"
+                    android:id="@+id/VoucherApply"
                     style="@android:style/Widget.Button"
                     android:layout_width="100dp"
                     android:layout_height="38dp"
@@ -200,7 +202,7 @@
 
             <androidx.appcompat.widget.AppCompatButton
                 app:layout_constraintTop_toBottomOf="@+id/detail"
-                android:id="@+id/button2"
+                android:id="@+id/PayBtn"
                 android:background="@drawable/brown_bg"
                 style="@android:style/Widget.Button"
                 android:textColor="@color/white"

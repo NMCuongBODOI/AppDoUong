@@ -1,6 +1,7 @@
 package com.example.appbanhang.Activity;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.KeyEvent;
@@ -48,6 +49,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import vn.zalopay.sdk.ZaloPaySDK;
+
 public class MainActivity extends BaseActivity {
     private ActivityMainBinding binding;
     private MainViewModel viewModel=new MainViewModel();
@@ -69,6 +72,7 @@ public class MainActivity extends BaseActivity {
         clickToHomeBtn();
         clickToProfileBtn();
         categoryListener();
+        clickAll();
         Window window=getWindow();
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -81,6 +85,18 @@ public class MainActivity extends BaseActivity {
 
 
     }
+
+    private void clickAll() {
+        binding.allMaintv.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                initCategory();
+                binding.tvTitle.setText("Tất cả sản phẩm");
+                initBestSeller();
+            }
+        });
+    }
+
     private void getListByConditionType(String s){
         managmentCart.getFullList(new ManagmentCart.OnDataLoadedCallback() {
             @Override
@@ -235,14 +251,12 @@ public class MainActivity extends BaseActivity {
     private void setUpBottomNavigation() {
         binding.btnHome.setImageResource(R.drawable.home);
         binding.cartBtn.setImageResource(R.drawable.cart);
-        binding.btnOrder.setImageResource(R.drawable.my_order);
+
         binding.btnProfile.setImageResource(R.drawable.user);
-        binding.btnLike.setImageResource(R.drawable.favorite);
+
         binding.strokeCart.setBackgroundColor(getResources().getColor(R.color.white));
         binding.strokeHome.setBackgroundColor(getResources().getColor(R.color.white));
-        binding.strokeLike.setBackgroundColor(getResources().getColor(R.color.white));
         binding.strokeUser.setBackgroundColor(getResources().getColor(R.color.white));
-        binding.strokeMyOrder.setBackgroundColor(getResources().getColor(R.color.white));
     }
     private void searchItem(String searchText) {
         if (searchText.isEmpty()) {

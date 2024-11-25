@@ -38,7 +38,7 @@ public class ManagmentCart {
         ArrayList<ItemsModel> listFood = new ArrayList<>();
 
         getFullList(items -> {
-            db.collection(userId).document(userId)
+            db.collection("users").document(userId)
                     .get()
                     .addOnSuccessListener(documentSnapshot -> {
                         if (documentSnapshot.exists()) {
@@ -193,7 +193,7 @@ public class ManagmentCart {
         cartData.put("CartList", quantities);
 
         // Lưu Map vào Firestore
-        db.collection(userId).document(userId )
+        db.collection("users").document(userId )
                 .set(cartData, SetOptions.merge())
                 .addOnSuccessListener(aVoid -> {
 
@@ -208,7 +208,7 @@ public class ManagmentCart {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
-        db.collection(userId).document(userId)
+        db.collection("users").document(userId)
                 .get()
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
@@ -220,7 +220,7 @@ public class ManagmentCart {
                                 cartQuantities.put(itemTitle, 0L); // Đặt số lượng là 0
 
                                 // Cập nhật lại CartList trên Firestore
-                                db.collection(userId).document(userId)
+                                db.collection("users").document(userId)
                                         .update("CartList", cartQuantities)
                                         .addOnSuccessListener(aVoid -> {
                                         })

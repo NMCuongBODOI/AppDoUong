@@ -35,6 +35,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        dataBinding =true
     }
 }
 
@@ -46,6 +47,12 @@ dependencies {
     implementation(libs.firebase.database)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.storage)
+    implementation(fileTree(mapOf(
+        "dir" to "C:\\Users\\Cuong\\Downloads\\zalopay",
+        "include" to listOf("*.aar", "*.jar"),
+        "exclude" to listOf("")
+    )))
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
@@ -63,6 +70,11 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation ("com.airbnb.android:lottie:5.0.3")
 
+    implementation ("com.squareup.okhttp3:okhttp:4.11.0")
+    implementation("com.google.firebase:firebase-messaging")
+    implementation("com.google.firebase:firebase-analytics")
+    //tích hop zalopay
 
+    implementation("commons-codec:commons-codec:1.14")
 
 }

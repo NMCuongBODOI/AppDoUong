@@ -4,7 +4,7 @@
     <string name="apply">Áp dụng</string>
     <string name="price">Thành tiền</string>
     <string name="delivery">Vận chuyển</string>
-    <string name="fax">Thuế</string>
+    <string name="fax">Voucher</string>
     <string name="total">Tổng tiền</string>
     <string name="unit">VNĐ</string>
     <string name="pay">Thanh toán</string>
@@ -19,7 +19,7 @@
     <string name="s">S</string>
     <string name="empty_cart">Giỏ hàng trống</string>
     <string name="all">Tất cả</string>
-    <string name="popular_product">Sản Phẩm phổ biến nhất</string>
+    <string name="popular_product">Tất cả sản phẩm</string>
     <string name="category">Danh Mục</string>
     <string name="search_anything">Tìm kiếm...</string>
     <string name="welcome">Welcome</string>

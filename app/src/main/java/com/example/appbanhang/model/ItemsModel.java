@@ -22,9 +22,6 @@ public class ItemsModel implements Serializable {
         return rating;
     }
 
-    public void setRating(double rating) {
-        this.rating = rating;
-    }
 
     public String getTitle() {
         return title;
@@ -38,17 +35,13 @@ public class ItemsModel implements Serializable {
         return description;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+
 
     public ArrayList<String> getPicUrl() {
         return picUrl;
     }
 
-    public void setPicUrl(ArrayList<String> picUrl) {
-        this.picUrl = picUrl;
-    }
+
 
     public ArrayList<String> getSize() {
         return size;
@@ -62,9 +55,7 @@ public class ItemsModel implements Serializable {
         return price;
     }
 
-    public void setPrice(int price) {
-        this.price = price;
-    }
+
 
     public int getNumberInCart() {
         return numberInCart;
@@ -78,9 +69,7 @@ public class ItemsModel implements Serializable {
         return categoryId;
     }
 
-    public void setCategoryId(int categoryId) {
-        this.categoryId = categoryId;
-    }
+
     public String getType() {return this.type;}
 
 }

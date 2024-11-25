@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
+import com.example.appbanhang.Helper.ManagmentCart;
 import com.example.appbanhang.R;
 import com.example.appbanhang.databinding.ActivityInfoBinding;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -60,16 +61,15 @@ public class InfoActivity extends AppCompatActivity {
             }
         });
         progressDialog.show();
-        // Đọc địa chỉ từ Firestore
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         String userId=user.getUid();
         binding.NameViewIf.setText("Người tham gia ẩn danh");
-        db.collection(userId).document(userId).get()
+        db.collection("users").document(userId).get()
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
                         String address = documentSnapshot.getString("address");
-                        binding.AddressInfo.setText(address); // Hiển thị địa chỉ lên TextView
+                        binding.AddressInfo.setText(address);
 
                         String name = documentSnapshot.getString("name");
                         binding.NameInfo.setText(name);
@@ -94,6 +94,7 @@ public class InfoActivity extends AppCompatActivity {
                 finish();
             }
         });
+
     }
     private void UpdateInfo() {
         String strName=binding.NameInfo.getText().toString().trim();
@@ -110,7 +111,7 @@ public class InfoActivity extends AppCompatActivity {
         userMap.put("name", strName);
         userMap.put("gender",strGender);
         userMap.put("phone",strPhone);
-        db.collection(userId).document(userId).set(userMap, SetOptions.merge())
+        db.collection("users").document(userId).set(userMap, SetOptions.merge())
                 .addOnSuccessListener(aVoid -> {
                     Toast.makeText(this, "Địa chỉ đã được lưu!", Toast.LENGTH_SHORT).show();
                 })
@@ -119,7 +120,7 @@ public class InfoActivity extends AppCompatActivity {
                 });
 
 
-        db.collection(userId).document(userId).get()
+        db.collection("users").document(userId).get()
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
                         String address = documentSnapshot.getString("address");

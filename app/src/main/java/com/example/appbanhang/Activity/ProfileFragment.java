@@ -31,10 +31,39 @@ public class ProfileFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentProfileBinding.inflate(inflater,container,false);
         progressDialog=new ProgressDialog(getContext());
+        check();
         initNameView();
         loadAvatar();
         initListener();
         return binding.getRoot();
+    }
+
+    private void check() {
+        FirebaseUser user= FirebaseAuth.getInstance().getCurrentUser();String userId= user.getUid();
+        FirebaseFirestore db=FirebaseFirestore.getInstance();
+
+        db.collection("users").document(userId).get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+
+                        String role=documentSnapshot.getString("role");
+                        if (role!=null && role.equals("admin"))
+                        {
+                            binding.AdminBtn.setVisibility(View.VISIBLE);
+
+
+                        }
+                        else
+                        {
+
+                            binding.AdminBtn.setVisibility(View.GONE);
+                        }
+
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    binding.AdminBtn.setVisibility(View.GONE);
+                });
     }
 
     private void loadAvatar() {
@@ -50,7 +79,7 @@ public class ProfileFragment extends Fragment {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         String userId=user.getUid();
         binding.NameViewPF.setText("Người tham gia ẩn danh");
-        db.collection(userId).document(userId).get()
+        db.collection("users").document(userId).get()
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
 
@@ -97,19 +126,16 @@ public class ProfileFragment extends Fragment {
         binding.contactSupportButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Địa chỉ email hỗ trợ
                 String email = "cuongbx0123@gmail.com";
                 String subject = "Hỗ trợ ứng dụng";
                 String body = "Xin vui lòng mô tả vấn đề của bạn ở đây...";
 
-                // Tạo Intent để gửi email
                 Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
                 emailIntent.setData(Uri.parse("mailto:" + email));
                 emailIntent.putExtra(Intent.EXTRA_SUBJECT, subject);
                 emailIntent.putExtra(Intent.EXTRA_TEXT, body);
 
                 try {
-                    // Mở ứng dụng email
                     startActivity(Intent.createChooser(emailIntent, "Chọn ứng dụng email..."));
                 } catch (android.content.ActivityNotFoundException ex) {
                     Toast.makeText(getContext(), "Không tìm thấy ứng dụng email nào.", Toast.LENGTH_SHORT).show();
@@ -121,25 +147,25 @@ public class ProfileFragment extends Fragment {
         binding.shareOnFacebookButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Link của ứng dụng trên Google Play (thay thế "com.example.app" bằng package name của bạn)
                 String appLink = "https://github.com/ngan21124/BTLJava";
 
-                // Intent để chia sẻ link
                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
                 shareIntent.setType("text/plain");
                 shareIntent.putExtra(Intent.EXTRA_TEXT, "Hãy thử ứng dụng này: " + appLink);
 
                 try {
-                    // Kiểm tra nếu ứng dụng Facebook đã cài đặt
                     shareIntent.setPackage("com.facebook.katana");
                     startActivity(shareIntent);
                 } catch (Exception e) {
-                    // Nếu Facebook chưa được cài đặt, mở Intent chia sẻ mặc định
                     startActivity(Intent.createChooser(shareIntent, "Chia sẻ ứng dụng qua"));
                 }
             }
         });
-
-
+        binding.AdminBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(getActivity(),AdminMainActivity.class));
+            }
+        });
     }
     }

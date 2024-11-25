@@ -35,7 +35,7 @@ public class SliderAdapter extends RecyclerView.Adapter<SliderAdapter.SliderView
     public SliderViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
         View view = LayoutInflater.from(context).inflate(R.layout.slider_image_container, parent, false);
-        return new SliderViewHolder(view); // Sửa lại để trả về đúng lớp ViewHolder
+        return new SliderViewHolder(view);
     }
 
     @Override
@@ -48,7 +48,7 @@ public class SliderAdapter extends RecyclerView.Adapter<SliderAdapter.SliderView
 
     @Override
     public int getItemCount() {
-        return sliderModels.size(); // Sửa lại để trả về số lượng phần tử của danh sách
+        return sliderModels.size();
     }
 
     // ViewHolder class
@@ -64,7 +64,7 @@ public class SliderAdapter extends RecyclerView.Adapter<SliderAdapter.SliderView
         public void setImage(SliderModel sliderModel, Context context) {
             RequestOptions requestOptions = new RequestOptions().transform(new CenterInside());
             Glide.with(context)
-                    .load(sliderModel.getUrl()) // Tải ảnh từ URL
+                    .load(sliderModel.getUrl())
                     .apply(requestOptions)
                     .into(imageView);
         }

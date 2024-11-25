@@ -117,7 +117,7 @@
                     android:ems="10"
                     android:hint="Phone number"
                     android:imeOptions="actionNext"
-                    android:inputType="text"
+                    android:inputType="phone"
                     android:maxLength="100"
                     android:paddingLeft="10dp"
                     android:textColor="@color/black"
