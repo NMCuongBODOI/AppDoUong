@@ -138,7 +138,7 @@ public class PayActivity extends BaseActivity {
         invoiceData.put("trang_thai", status);
         invoiceData.put("ngay_thanh_toan", ngayThanhToan);
 
-        // Lưu dữ liệu vào Firestore
+       
         db.collection("Invoices").document(ngayThanhToanStr)
                 .set(invoiceData)
                 .addOnSuccessListener(aVoid -> Log.d("test", "Hóa đơn đã được lưu thành công!"))
