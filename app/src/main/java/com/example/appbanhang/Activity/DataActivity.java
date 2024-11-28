@@ -56,8 +56,12 @@ public class DataActivity extends BaseActivity {
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == binding.radioBanner.getId()) {
                 currentType = "Banner";
+                binding.fieldKey.setText("");
+                binding.fieldValue.setText("");
             }  else if (checkedId == binding.radioItems.getId()) {
                 currentType = "Items";
+                binding.fieldKey.setText("");
+                binding.fieldValue.setText("");
             }
             updateInputFields();
             loadData();

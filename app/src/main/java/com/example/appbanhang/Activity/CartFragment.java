@@ -94,6 +94,28 @@ public class CartFragment extends Fragment {
         binding.PayBtn.setOnClickListener(new View.OnClickListener() {
         @Override
         public void onClick(View view) {
+            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+            FirebaseFirestore db = FirebaseFirestore.getInstance();
+            String userId=user.getUid();
+            db.collection("users").document(userId).get()
+                    .addOnSuccessListener(documentSnapshot -> {
+                        if (documentSnapshot.exists()) {
+                            String address = (documentSnapshot.getString("address"));
+
+                            String name = documentSnapshot.getString("name");
+                            String gender = documentSnapshot.getString("gender");
+
+                            String phone = documentSnapshot.getString("phone");
+                            if (address==null || name==null || gender==null ||phone==null)
+                            {
+                                Toast.makeText(getActivity(), "Vui lòng điền thông tin ở phần Profile", Toast.LENGTH_SHORT).show();
+                                startActivity(new Intent(getActivity(),InfoActivity.class));
+                            }
+
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                    });
             Intent intent = new Intent(requireContext(), PayActivity.class);
             int totalAmount = (int) Math.round(managmentCart.getTotalFee() * 100) / 100;
             String total=tax1+" "+totalAmount;

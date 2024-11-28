@@ -23,6 +23,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import org.json.JSONObject;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -95,7 +96,7 @@ public class PayActivity extends BaseActivity {
             String[]list=total.split("\\s+");
             int totalAmount=Integer.parseInt(list[1])-Integer.parseInt(list[0])+10000;
             int totalAmount1=1000;
-            JSONObject data = orderApi.createOrder(String.valueOf(totalAmount1));
+            JSONObject data = orderApi.createOrder(String.valueOf(totalAmount));
             String code = data.getString("return_code");
             Log.d("test",code);
             if (code.equals("1")) {
@@ -104,7 +105,8 @@ public class PayActivity extends BaseActivity {
                 ZaloPaySDK.getInstance().payOrder(PayActivity.this, token, "demozpdk://app", new PayOrderListener() {
                     @Override
                     public void onPaymentSucceeded(String s, String s1, String s2) {
-                        saveInvoice(NameUser,totalAmount1,"Đã thanh toán");
+                        saveInvoice(NameUser,totalAmount,"Đã thanh toán");
+                        Log.d("test","da thanh toan");
                         Intent intent=new Intent(PayActivity.this,DoneActivity.class);
                         startActivity(intent);
                     }
@@ -115,6 +117,7 @@ public class PayActivity extends BaseActivity {
 
                     @Override
                     public void onPaymentError(ZaloPayError zaloPayError, String s, String s1) {
+                        Log.d("test","loi");
                     }
                 });
 
@@ -126,15 +129,18 @@ public class PayActivity extends BaseActivity {
 
     }
     private void saveInvoice(String userName, int paymentAmount, String status) {
-        FirebaseFirestore db=FirebaseFirestore.getInstance();
-        String documentId =  userName;
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
         Date ngayThanhToan = new Date();
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String ngayThanhToanStr = dateFormat.format(ngayThanhToan);
         Map<String, Object> invoiceData = new HashMap<>();
         invoiceData.put("ten_user", userName);
         invoiceData.put("so_tien_thanh_toan", paymentAmount);
         invoiceData.put("trang_thai", status);
         invoiceData.put("ngay_thanh_toan", ngayThanhToan);
-        db.collection("Invoices").document(documentId)
+
+        // Lưu dữ liệu vào Firestore
+        db.collection("Invoices").document(ngayThanhToanStr)
                 .set(invoiceData)
                 .addOnSuccessListener(aVoid -> Log.d("test", "Hóa đơn đã được lưu thành công!"))
                 .addOnFailureListener(e -> Log.w("test", "Lỗi khi lưu hóa đơn", e));
