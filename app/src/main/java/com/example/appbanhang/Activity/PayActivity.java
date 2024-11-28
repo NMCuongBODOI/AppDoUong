@@ -105,8 +105,7 @@ public class PayActivity extends BaseActivity {
                 ZaloPaySDK.getInstance().payOrder(PayActivity.this, token, "demozpdk://app", new PayOrderListener() {
                     @Override
                     public void onPaymentSucceeded(String s, String s1, String s2) {
-                        saveInvoice(NameUser,totalAmount,"Đã thanh toán");
-                        Log.d("test","da thanh toan");
+                        saveInvoice(NameUser,totalAmount1,"Đã thanh toán");
                         Intent intent=new Intent(PayActivity.this,DoneActivity.class);
                         startActivity(intent);
                     }
